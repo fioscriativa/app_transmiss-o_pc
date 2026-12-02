@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' blob:; style-src 'self'; connect-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Ponte de navegador</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="panel.mjs"></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">↗</span><span>Ponte de navegador</span></div><output id="badge" aria-live="polite">Desconectado</output></header>
+<main>
+<section class="viewport">
+<div class="bar"><h1 id="viewTitle">Navegador remoto</h1><span id="frameState">Aguardando imagem</span></div>
+<div class="screen" id="screen"><video id="video" autoplay muted playsinline aria-label="Imagem do navegador compartilhado"></video><p id="empty">A imagem aparece quando o dono do PC autorizar a transmissão.</p></div>
+<div class="tools" id="tools">
+<label for="typing" class="sr">Texto remoto</label><input id="typing" type="text" placeholder="Texto para digitar no navegador" maxlength="160" autocomplete="off">
+<button id="type" class="light" disabled>Digitar</button><button id="enter" class="light" disabled>Enter</button><button id="backspace" class="light" disabled>Apagar</button>
+</div>
+<div id="ownerTools" class="tools" hidden><button id="share" disabled>Transmitir imagem</button><button id="permit" disabled>Permitir cliques e teclado</button><button id="pause" class="stop">Pausar agora</button></div>
+</section>
+<aside>
+<h2 id="sideTitle">Conectar</h2>
+<p id="roleHelp">Peça a oferta da sessão a quem está no Windows. Use a senha que combinaram em particular.</p>
+<div class="field"><label for="password">Senha da sessão</label><input type="password" id="password" autocomplete="off" spellcheck="false"></div>
+<div class="field" id="incoming"><label for="offer" id="inLabel">Oferta do Windows</label><textarea id="offer" rows="3" spellcheck="false" autocomplete="off"></textarea></div>
+<button class="primary" id="pair">Gerar resposta</button>
+<div class="field" id="outgoing" hidden><label id="outLabel" for="answer">Resposta para o Windows</label><textarea id="answer" rows="3" readonly></textarea><button class="light" id="copy">Copiar</button></div>
+<p id="hint" aria-live="polite"></p>
+<button class="stop" id="stop" disabled>Encerrar sessão</button>
+</aside>
+</main>
+</body>
+</html>
